@@ -13,6 +13,9 @@ LINE = (
 
 
 def main() -> None:
+    # Revised: guard the gate locally so a future edit can't ship overlong.
+    assert "\n" not in LINE
+    assert 1 <= len(LINE.encode("utf-8")) <= 140, len(LINE)
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(LINE + "\n")
